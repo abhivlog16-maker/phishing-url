@@ -1,7 +1,7 @@
 
 import argparse
 
-from detector import IP_DFA, KEYWORD_DFA, KEYWORD_NFA, classify
+from src.detector import IP_DFA, KEYWORD_DFA, KEYWORD_NFA, classify
 
 
 def show(result, trace=False):
