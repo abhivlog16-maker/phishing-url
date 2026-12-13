@@ -2,7 +2,8 @@
 from collections import deque
 
 OTHER = "<other>"  
-ANY = "<any>"     
+ANY = "<any>"      
+EPS = "<eps>"      
 
 
 class DFA:
@@ -49,7 +50,7 @@ class DFA:
 
 
 class NFA:
-   
+    
 
     def __init__(self, states, start, accepting, delta):
         self.states = list(states)
@@ -57,23 +58,33 @@ class NFA:
         self.accepting = set(accepting)
         self.delta = delta
 
+    def closure(self, states):
+        """All states reachable from `states` using only epsilon moves."""
+        result, stack = set(states), list(states)
+        while stack:
+            for t in self.delta.get((stack.pop(), EPS), set()):
+                if t not in result:
+                    result.add(t)
+                    stack.append(t)
+        return result
+
     def _move(self, current, ch):
         nxt = set()
         for s in current:
             nxt |= self.delta.get((s, ch), set())
             nxt |= self.delta.get((s, ANY), set())
-        return nxt
+        return self.closure(nxt)
 
     def accepts(self, text):
-        current = {self.start}
+        current = self.closure({self.start})
         for ch in text:
             current = self._move(current, ch)
         return bool(current & self.accepting)
 
     def to_dfa(self):
-        """Subset construction: convert this NFA into an equivalent DFA."""
-        symbols = sorted({sym for (_, sym) in self.delta if sym != ANY})
-        start = frozenset({self.start})
+       
+        symbols = sorted({sym for (_, sym) in self.delta if sym not in (ANY, EPS)})
+        start = frozenset(self.closure({self.start}))
         names = {start: "D0"}
         queue = deque([start])
         delta, default, accepting = {}, {}, set()

@@ -1,7 +1,11 @@
 
 import argparse
+import os
+import sys
 
-from src.detector import IP_DFA, KEYWORD_DFA, KEYWORD_NFA, classify
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+
+from detector import IP_DFA, KEYWORD_DFA, KEYWORD_NFA, classify
 
 
 def show(result, trace=False):

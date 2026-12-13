@@ -40,7 +40,7 @@ class _Parser:
         self.i += len(literal)
 
     def chars(self, allowed):
-        
+        """Consume PChar-style characters, validating %XX escapes."""
         start = self.i
         while self.peek():
             c = self.peek()
@@ -134,5 +134,5 @@ class _Parser:
 
 
 def parse_url(text):
-   
+    
     return _Parser(text).url()
